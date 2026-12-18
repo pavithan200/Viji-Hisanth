@@ -1,0 +1,8 @@
+{
+  "name": "Remix Farm Day",
+  "description": "A vibrant 2.5D isometric farming simulation game inspired by Hay Day with crops, a bakery, barn storage, villager orders, and cheerful farm music.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

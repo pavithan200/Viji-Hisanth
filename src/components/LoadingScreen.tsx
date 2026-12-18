@@ -11,7 +11,7 @@ interface LoadingScreenProps {
   onComplete: () => void;
 }
 
-const LOADING_BG_URL = '/src/assets/images/loading_winter_farm_1797082382425.jpg';
+const LOADING_BG_URL = '/assets/aistudio/Gemini_Generated_Image_36b962291b26e753_8552731b.jpeg';
 
 const SNOWFLAKES = Array.from({ length: 28 }, (_, i) => ({
   id: i,
@@ -400,36 +400,31 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
   return (
     <div
       onPointerDown={handleFirstTap}
-      className={`fixed inset-0 z-50 w-full h-[100dvh] overflow-hidden select-none transition-opacity duration-300 ${
+      className={`fixed inset-0 z-50 w-full h-[100dvh] overflow-hidden select-none transition-opacity duration-300 flex flex-col items-center justify-between py-8 px-4 ${
         fadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
-      style={{
-        background: 'linear-gradient(180deg, #32A9F5 0%, #7BD3FF 52%, #E8F7FF 76%, #FFFFFF 100%)',
-      }}
     >
-      {/* Full-bleed winter farm illustration backdrop */}
+      {/* Full-bleed cartoon farm background illustration */}
       {!imgFailed ? (
         <img
           src={LOADING_BG_URL}
-          alt="Winter farm scene with pine tree, snow-covered hills, cow, goat, pig, sheep, and gift boxes"
+          alt="Cartoon farm landscape with red barn, windmill, and fields"
           referrerPolicy="no-referrer"
           onError={() => setImgFailed(true)}
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
       ) : (
-        /* Resilient illustrated fallback gradient hills */
-        <div className="absolute inset-0 bg-gradient-to-b from-[#2BA6F7] via-[#83D6FF] to-[#EEF8FF]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#2BA8F7] via-[#7CD3FF] to-[#D6F2FF]" />
       )}
 
-      {/* Subtle top sky contrast wash so logo pops crisply */}
+      {/* Subtle top sky contrast wash */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-[42%]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[40%]"
         style={{
           background:
-            'linear-gradient(180deg, rgba(16, 114, 204, 0.22) 0%, rgba(16, 114, 204, 0) 100%)',
+            'linear-gradient(180deg, rgba(14, 94, 180, 0.28) 0%, rgba(14, 94, 180, 0) 100%)',
         }}
       />
-
       {/* Drifting Snowflakes */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         {SNOWFLAKES.map((flake) => (
@@ -449,18 +444,13 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
         ))}
       </div>
 
-      {/* Upper-Center Glossy 3D Green Snow-Capped FARM DAY Logo */}
-      <div className="relative z-10 flex justify-center pt-[max(2.5vh,10px)] px-4">
+      {/* Top: FARM DAY Logo */}
+      <div className="relative z-10 flex justify-center pt-2">
         <FarmDaySnowLogo />
       </div>
 
-      {/* Funny Cartoon Chicken Peeking from Bottom-Right Corner */}
-      <div className="pointer-events-none absolute bottom-[-8px] right-[-6px] z-20">
-        <PeekingFunnyChicken />
-      </div>
-
-      {/* Bottom-Center Glossy Sky-Blue Framed Progress Bar + Login with Farm ID */}
-      <div className="absolute inset-x-0 bottom-[max(3vh,14px)] z-20 flex flex-col items-center gap-2.5 px-6">
+      {/* Center / Bottom: Farm ID login & Single CONNECTING loading bar */}
+      <div className="relative z-20 flex flex-col items-center gap-3.5 w-full max-w-md pb-4">
         {showLoginBox ? (
           <form
             onSubmit={handleSubmitLogin}
@@ -532,10 +522,10 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
         )}
 
         <div
-          className="relative w-[min(64vw,430px)] h-[38px] sm:h-[44px] rounded-full p-[5px] shadow-[0_7px_16px_rgba(9,49,92,0.52),inset_0_2px_2px_rgba(255,255,255,0.85)]"
+          className="relative w-[min(68vw,450px)] h-[40px] sm:h-[46px] rounded-full p-[4px] shadow-[0_8px_20px_rgba(10,50,95,0.55),inset_0_2px_3px_rgba(255,255,255,0.9)]"
           style={{
-            background: 'linear-gradient(180deg, #8FE4FF 0%, #2AA8F4 52%, #1376C9 100%)',
-            border: '3px solid #0E5499',
+            background: 'linear-gradient(180deg, #E6F8FF 0%, #75D4FF 48%, #1E9BEB 100%)',
+            border: '3.5px solid #52C7FF',
           }}
           role="progressbar"
           aria-valuemin={0}
@@ -544,27 +534,27 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({
           aria-label="Loading Farm Day"
         >
           {/* Inner recessed track */}
-          <div className="relative w-full h-full rounded-full overflow-hidden bg-[#0E4378]/85 shadow-[inset_0_3px_6px_rgba(5,25,52,0.65)]">
-            {/* Smooth Animated Sunny Yellow Fill */}
+          <div className="relative w-full h-full rounded-full overflow-hidden bg-[#185594]/90 shadow-[inset_0_3px_6px_rgba(6,24,48,0.7)]">
+            {/* Smooth Animated Sunny Yellow/Orange Fill */}
             <div
-              className="relative h-full rounded-full overflow-hidden"
+              className="relative h-full rounded-full overflow-hidden transition-all duration-150"
               style={{
-                width: `${Math.max(4, progress)}%`,
+                width: `${Math.max(6, progress)}%`,
                 background:
-                  'linear-gradient(180deg, #FFF380 0%, #FFD426 48%, #F4A309 85%, #DC7F00 100%)',
-                boxShadow: 'inset 0 2px 3px rgba(255,255,255,0.85), 0 0 12px rgba(255,212,38,0.65)',
+                  'linear-gradient(180deg, #FFF9A6 0%, #FFE033 45%, #F39C12 85%, #D47500 100%)',
+                boxShadow: 'inset 0 2px 4px rgba(255,255,255,0.9), 0 0 14px rgba(255,220,50,0.75)',
               }}
             >
               {/* Glossy top liquid shine */}
-              <div className="absolute inset-x-1 top-[2px] h-[42%] rounded-full bg-white/40" />
+              <div className="absolute inset-x-1.5 top-[2px] h-[40%] rounded-full bg-white/50" />
               {/* Sliding highlight shimmer */}
-              <div className="animate-shimmer absolute inset-y-0 w-16 bg-white/35" />
+              <div className="animate-shimmer absolute inset-y-0 w-16 bg-white/40" />
             </div>
 
-            {/* Bold White Outlined "LOADING..." Text */}
+            {/* Bold Text matching attached screenshot ("CONNECTING.") */}
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className="font-display text-[17px] sm:text-[20px] font-bold tracking-[0.09em] text-white text-outline-dark tabular-nums">
-                LOADING... {Math.round(progress)}%
+              <span className="font-display text-[17px] sm:text-[21px] font-extrabold tracking-[0.1em] text-white text-outline-dark tabular-nums drop-shadow-[0_2px_4px_rgba(10,35,70,0.6)]">
+                CONNECTING{progress >= 100 ? '.' : progress > 75 ? '...' : progress > 50 ? '..' : '.'}
               </span>
             </div>
           </div>
